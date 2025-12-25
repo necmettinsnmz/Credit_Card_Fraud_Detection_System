@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAI - Fraud Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338ca;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --glass: rgba(255, 255, 255, 0.95);
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #1f2937;
+        }
+
+        .container {
+            background: var(--glass);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 900px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        /* Demo Butonları */
+        .demo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .btn-fill {
+            background: white;
+            border: 1px solid #d1d5db;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-fill:hover {
+            background: #f3f4f6;
+            transform: translateY(-1px);
+        }
+
+        /* Form Yapısı */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .amount-section {
+            background: #eef2ff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #c7d2fe;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .amount-section label {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .amount-section input {
+            font-size: 1.5rem;
+            padding: 10px;
+            width: 200px;
+            text-align: center;
+            border: 2px solid #a5b4fc;
+            border-radius: 8px;
+            outline: none;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .technical-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 8px;
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            text-align: center;
+            margin-bottom: 2px;
+        }
+
+        .input-group input {
+            padding: 4px;
+            font-size: 0.8rem;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            text-align: center;
+            background: white;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+        }
+
+        /* SONUÇ ALANI TASARIMLARI */
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        /* RİSK ÇUBUĞU TASARIMI */
+        .risk-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 25px;
+            margin: 15px 0;
+            height: 30px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .risk-bar {
+            height: 100%;
+            text-align: center;
+            line-height: 30px;
+            color: white;
+            font-weight: bold;
+            transition: width 1s ease-in-out;
+            background: linear-gradient(90deg, #4caf50 0%, #ff9800 50%, #f44336 100%);
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* TABLO TASARIMI */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .info-table th, .info-table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .info-table th {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .risk-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2><i class="fas fa-shield-alt" style="color: var(--primary);"></i> SecureAI Analiz</h2>
+            <p>Gerçek zamanlı Anomali Tespiti ve Sahtecilik Önleme Sistemi</p>
+        </div>
+
+        <div class="demo-controls">
+            <button type="button" class="btn-fill" onclick="fillSafe()">
+                <i class="fas fa-check-circle" style="color: green;"></i> Normal İşlem Simüle Et
+            </button>
+            <button type="button" class="btn-fill" onclick="fillFraud()">
+                <i class="fas fa-exclamation-triangle" style="color: red;"></i> Şüpheli İşlem Simüle Et
+            </button>
+        </div>
+
+        <form action="/predict" method="post">
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <div class="amount-section" style="flex: 1;">
+                    <label><i class="fas fa-money-bill-wave"></i> İşlem Tutarı ($)</label>
+                    <input type="number" step="any" id="amountInput" name="Amount" placeholder="0.00" required>
+                </div>
+                
+                <div class="amount-section" style="flex: 1;">
+                    <label><i class="fas fa-clock"></i> İşlem Saati (0-23)</label>
+                    <input type="number" min="0" max="23" step="1" id="hourInput" name="Hour" placeholder="Örn: 14" required>
+                </div>
+            </div>
+
+            <p style="font-size: 0.8rem; color: #6b7280; margin-bottom: 5px;">Teknik Parametreler (V1 - V28 PCA Bileşenleri)</p>
+            
+            <div class="technical-data" id="v-inputs"></div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-search"></i> Analizi Başlat
+            </button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result" style="border-left: 5px solid {% if css_class == 'danger' %}#dc3545{% else %}#28a745{% endif %};">
+            
+            <h3 style="margin: 0 0 15px 0; color: #333;">
+                {% if css_class == 'danger' %}
+                    <i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i> {{ prediction_text }}
+                {% else %}
+                    <i class="fas fa-check-circle" style="color: #28a745;"></i> {{ prediction_text }}
+                {% endif %}
+            </h3>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: 600; color: #555; font-size: 0.9rem;">
+                <span>Güvenli</span>
+                <span style="color: {% if css_class == 'danger' %}#dc3545{% else %}#28a745{% endif %};">
+                    Hesaplanan Risk: %{{ risk_score }}
+                </span>
+                <span>Tehlikeli</span>
+            </div>
+            
+            <div class="risk-container">
+                <div class="risk-bar" style="width: {{ risk_score }}%;">
+                    {% if risk_score > 10 %}%{{ risk_score }}{% endif %}
+                </div>
+            </div>
+
+            <p style="font-size: 0.8rem; color: #888; text-align: right; margin-top: 5px;">
+                Teknik MSE (Reconstruction Error): {{ raw_score }}
+            </p>
+
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th width="25%">Risk Aralığı</th>
+                        <th width="20%">Durum</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: {% if risk_score < 50 %}#e8f5e9{% endif %};">
+                        <td>%0 - %49</td>
+                        <td><span class="risk-badge" style="background: #28a745;">Güvenli</span></td>
+                        <td>İşlem normal müşteri davranışı ile uyumlu.</td>
+                    </tr>
+                    <tr style="background-color: {% if risk_score >= 50 and risk_score < 80 %}#fff3cd{% endif %};">
+                        <td>%50 - %79</td>
+                        <td><span class="risk-badge" style="background: #ffc107; color: black;">Şüpheli</span></td>
+                        <td>Bazı anormallikler tespit edildi. Manuel inceleme önerilir.</td>
+                    </tr>
+                    <tr style="background-color: {% if risk_score >= 80 %}#f8d7da{% endif %};">
+                        <td>%80 - %100</td>
+                        <td><span class="risk-badge" style="background: #dc3545;">Kritik</span></td>
+                        <td>Yüksek ihtimalle dolandırıcılık (Fraud) girişimi!</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Sayfa yüklendiğinde V1-V28 kutularını otomatik oluştur
+        window.onload = function() {
+            const container = document.getElementById('v-inputs');
+            for(let i=1; i<=28; i++) {
+                const div = document.createElement('div');
+                div.className = 'input-group';
+                div.innerHTML = `<label>V${i}</label><input type="number" step="any" name="V${i}" required>`;
+                container.appendChild(div);
+            }
+        };
+
+        // Rastgele Güvenli Veri
+        function fillSafe() {
+            const inputs = document.querySelectorAll('#v-inputs input');
+            inputs.forEach(input => input.value = (Math.random() * 2 - 1).toFixed(4));
+            document.getElementById('amountInput').value = (Math.random() * 100 + 10).toFixed(2);
+            document.getElementById('hourInput').value = Math.floor(Math.random() * 14) + 8; // 08:00 - 22:00 arası
+        }
+
+        // Rastgele Şüpheli Veri (Fraud)
+        function fillFraud() {
+            const inputs = document.querySelectorAll('#v-inputs input');
+            inputs.forEach(input => input.value = (Math.random() * 10 - 5).toFixed(4)); // Büyük sapmalar
+            document.getElementById('amountInput').value = (Math.random() * 1000 + 500).toFixed(2); // Yüksek tutar
+            document.getElementById('hourInput').value = Math.floor(Math.random() * 5); // Gece 00:00 - 05:00
+        }
+    </script>
+</body>
+</html>
